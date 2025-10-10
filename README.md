@@ -220,6 +220,8 @@ curl -X POST https://arep-seguridad.duckdns.org/api/auth/login \
 
 En esta demo se muestra el despliegue de la aplicación y las caracteristicas relacionadas a la seguridad haciendo uso de herramientas como TLS y JWT: 
 
+https://youtu.be/jB-mS29VuN4
+
 ## Autor
 
 Andrés Jacobo Sepúlveda
