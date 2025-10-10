@@ -7,8 +7,7 @@ Aplicación web segura que implementa una arquitectura de microservicios despleg
 ## Arquitectura de la Aplicación
 
 ### Diagrama de Arquitectura
-
-Pendiente
+![](./img/diagramaArquitectura.png)
 
 ### Componentes y Relaciones
 
@@ -195,6 +194,8 @@ Outbound:
 curl https://arep-seguridad.duckdns.org/api/public/ping
 ```
 
+![](./img/imagen2.png)
+
 **Registro de Usuario:**
 
 ```bash
@@ -203,6 +204,8 @@ curl -X POST https://arep-seguridad.duckdns.org/api/auth/register \
   -d '{"username":"test","email":"test@test.com","password":"testpass"}'
 ```
 
+![](./img/imagen1.png)
+
 **Login y JWT:**
 
 ```bash
@@ -210,6 +213,8 @@ curl -X POST https://arep-seguridad.duckdns.org/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"test","password":"testpass"}'
 ```
+
+![](./img/imagen3.png)
 
 ## Demo
 
