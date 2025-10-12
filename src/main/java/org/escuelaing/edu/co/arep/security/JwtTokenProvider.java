@@ -77,7 +77,7 @@ public class JwtTokenProvider {
     }
 
     public String createToken(String username, Set<Role> roles) {
-        Claims claims = Jwts.claims().setSubject(username);
+        Claims claims = Jwts.claims().setSubject(username).build();
         String rolesString = roles.stream().map(Enum::name).collect(Collectors.joining(","));
         claims.put("roles", rolesString);
         Date now = new Date();
@@ -93,7 +93,7 @@ public class JwtTokenProvider {
 
     public boolean validateToken(String token) {
         try {
-            Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token);
+            Jwts.parser().setSigningKey(key).build().parseClaimsJws(token);
             return true;
         } catch (JwtException | IllegalArgumentException ex) {
             LOGGER.debug("Token inválido: {}", ex.getMessage());
@@ -102,7 +102,7 @@ public class JwtTokenProvider {
     }
 
     public String getUsername(String token) {
-        return Jwts.parserBuilder().setSigningKey(key).build()
+        return Jwts.parser().setSigningKey(key).build()
                 .parseClaimsJws(token).getBody().getSubject();
     }
 }
